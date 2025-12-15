@@ -11,7 +11,7 @@
 
     <?php
     echo "<h2>1)</h2>";
-    echo phpversion() . " " . phpinfo();
+    // echo phpversion() . " " . phpinfo();
 
     echo "<hr><h2>2)</h2>";
     $string1 = "Tomorrow I'll learn PHP global variables.";
@@ -56,6 +56,9 @@
     <?php
     if (isset($_GET['redirect'])) {
         header("location: https://www.w3schools.com");
+    }
+    foreach ($_SERVER as $key => $val) {
+        echo "[" . $key . "]" . " " . $val . "<br>";
     }
     ?>
 </body>

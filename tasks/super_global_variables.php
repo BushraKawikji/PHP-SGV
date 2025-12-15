@@ -61,7 +61,20 @@ if (isset($_GET['operation'])) {
   ?>
 
   <hr>
+  <h2>Mini Search</h2>
+  <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
+    <input type="text" name="text">
+    <input type="submit" name="searchBtn" value="Search">
+  </form>
+  <?php
+  if (isset($_REQUEST['searchBtn']) && !empty($_REQUEST['text'])) {
+    $domain = $_REQUEST['text'];
+    $url = "https://www." . $domain . ".com";
+    header("location: $url");
+  }
+  ?>
 
+  <hr>
   <h2>Calculator</h2>
   <form action="<?= $_SERVER['PHP_SELF'] ?>" method="get">
     First Number:<input type="number" name="firstNum" value="<?= $fNum ?>"><br>
@@ -157,8 +170,31 @@ if (isset($_GET['operation'])) {
 
   echo $dom->saveHTML();
   ?>
-  <h2></h2>
+  <hr>
+  <h2>5)</h2>
+  <?php
+  echo "Script name is: " . $_SERVER['SCRIPT_NAME'];
+  ?>
+  <hr>
+  <h2>6)</h2>
+  <?php
+  echo "Request Time is: " . date('h:i:s', $_SERVER['REQUEST_TIME']);
+  ?>
+  <h2>7)</h2>
+  <?php
 
+  if (!isset($_SESSION['refresh_count'])) {
+    $_SESSION['refresh_count'] = 1;
+  } else {
+    $_SESSION['refresh_count']++;
+  }
+
+  echo "Page refreshed: " . $_SESSION['refresh_count'] . " times";
+  echo "<hr><h2>8)</h2>";
+  setcookie("name", "Bushra", time() + 86400, "/", "", false, true);
+  print_r($_COOKIE["name"]);
+  setcookie("name", "Bushra", time() - 0);
+  ?>
 </body>
 
 </html>
